@@ -100,7 +100,10 @@ mcp = FastMCP(
         "legislation, floor speeches, stock trades, lobbying filings, campaign "
         "finance, hearings, nominations, and more.\n\n"
         "Use the search/lookup tools for common queries. Use run_990_sql or "
-        "run_openregs_sql for anything the structured tools don't cover."
+        "run_openregs_sql for anything the structured tools don't cover.\n\n"
+        "For whole tables or large pulls, use the weekly bulk downloads instead "
+        "of paging through SQL: https://dumps.datadawn.org/manifest.json lists "
+        "every database as gzipped SQLite, with sha256 checksums."
     ),
     transport_security=TransportSecuritySettings(
         enable_dns_rebinding_protection=True,
@@ -545,6 +548,11 @@ async def run_990_sql(sql: str) -> str:
     employees appear in the officers table flagged
     is_highest_compensated_employee (not duplicated in top_employees).
 
+    Each query shows at most 50 rows, out of at most 1,000 it fetches. To
+    work with a whole table, download it from the weekly snapshots
+    (https://dumps.datadawn.org/manifest.json) instead of paging through it
+    with OFFSET.
+
     Args:
         sql: A SELECT query to run. Must be read-only. Include LIMIT clause.
     """
@@ -915,6 +923,11 @@ async def run_openregs_sql(sql: str) -> str:
     There are also many pre-computed summary tables (docket_stats,
     speaker_activity, lobbying_by_year, etc.) and cross-reference
     tables (witness_lobby_overlap, speeches_near_trades, etc.).
+
+    Each query shows at most 50 rows, out of at most 1,000 it fetches. To
+    work with a whole table, download it from the weekly snapshots
+    (https://dumps.datadawn.org/manifest.json) instead of paging through it
+    with OFFSET.
 
     Args:
         sql: A SELECT query to run. Must be read-only. Include LIMIT clause.
