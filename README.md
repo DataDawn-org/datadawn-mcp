@@ -29,7 +29,7 @@ uv pip install mcp httpx
 |------|-------------|
 | `search_nonprofit(query, state?)` | Search the IRS Business Master File by org name. Starting point for finding EINs. |
 | `lookup_ein(ein)` | Look up an org by EIN. Returns BMF data + recent 990 filings with financials. |
-| `search_grants(recipient, min_amount?)` | Search foundation grants (~12.5M) by recipient name. |
+| `search_grants(recipient, min_amount?)` | Search foundation grants (~14.8M) by recipient name. |
 | `search_daf_grants(recipient)` | Search Donor-Advised Fund disbursements by recipient name. |
 | `org_officers(ein)` | Get officers/directors/key employees for an org (most recent filing). |
 | `org_grants_made(ein, limit?)` | Get grants made by a foundation (by funder EIN). |
@@ -40,11 +40,11 @@ uv pip install mcp httpx
 | Tool | Description |
 |------|-------------|
 | `search_federal_register(query, type?, year?)` | Search ~1M Federal Register documents (1994-present). |
-| `search_legislation(query, congress?)` | Search congressional bills (~168K, Congresses 93-119). |
+| `search_legislation(query, congress?)` | Search congressional bills (~383K, Congresses 93-119). |
 | `lookup_member(name)` | Find a member of Congress by name. Returns bioguide_id for cross-referencing. |
 | `member_trades(bioguide_id)` | Get stock trades disclosed by a member of Congress. |
 | `search_lobbying(query, year?)` | Search ~1.9M lobbying filings by client or registrant. |
-| `search_comments(query, agency?)` | Search ~3.9M public comments on federal regulations. |
+| `search_comments(query, agency?)` | Search ~26.4M public comments on federal regulations. |
 | `run_openregs_sql(sql)` | Run arbitrary read-only SQL against the OpenRegs database. |
 
 ## Add to Claude Code
