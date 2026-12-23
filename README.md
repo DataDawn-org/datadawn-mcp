@@ -39,13 +39,15 @@ uv pip install mcp httpx
 
 | Tool | Description |
 |------|-------------|
-| `search_federal_register(query, type?, year?)` | Search ~1M Federal Register documents (1994-present). |
-| `search_legislation(query, congress?)` | Search congressional bills (~383K, Congresses 93-119). |
+| `search_federal_register(query, type?, year?, agency?, offset?)` | Search ~1M Federal Register documents (1994-present), newest first. |
+| `search_legislation(query, congress?, offset?)` | Search congressional bills (~383K, Congresses 93-119). |
 | `lookup_member(name)` | Find a member of Congress by name. Returns bioguide_id for cross-referencing. |
-| `member_trades(bioguide_id)` | Get stock trades disclosed by a member of Congress. |
-| `search_lobbying(query, year?)` | Search ~1.9M lobbying filings by client or registrant. |
-| `search_comments(query, agency?)` | Search ~26.4M public comments on federal regulations. |
+| `member_trades(bioguide_id, ticker?, year?, offset?)` | Get stock trades disclosed by a member of Congress, newest first. |
+| `search_lobbying(query, year?, offset?)` | Search ~1.5M quarterly lobbying reports (2008-present) by client or registrant. |
+| `search_comments(query, agency?, docket?, offset?)` | Search the titles of ~26.4M public comments on federal regulations, not their text. |
 | `run_openregs_sql(sql)` | Run arbitrary read-only SQL against the OpenRegs database. |
+
+`?` marks an optional argument. `offset` skips that many results, to read past the first page.
 
 ## Add to Claude Code
 
